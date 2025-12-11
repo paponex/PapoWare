@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PapoWare V26.1 | External CS2 Enhancement</title>
+    <title>PapoWare V26.2 | External CS2 Enhancement</title>
     <style>
         /* --- CSS VARIABLES & THEMING --- */
         :root {
@@ -160,7 +160,7 @@
 
         /* --- FEATURES SECTION --- */
         .features {
-            padding: 100px 5%; /* Reduced side padding to fit cards better */
+            padding: 100px 5%;
         }
 
         .section-title {
@@ -172,7 +172,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Increased min-width slightly */
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 20px;
         }
 
@@ -224,18 +224,14 @@
             flex-grow: 1;
         }
 
-        /* --- FIXED ALIGNMENT LOGIC --- */
+        /* --- ALIGNMENT FIX --- */
         .card ul li {
             color: var(--text-secondary);
             margin-bottom: 12px;
             font-size: 0.9rem;
-            display: grid; /* Changed from flex to grid */
-            /* Column 1: 15px (Bullet)
-               Column 2: 125px (The Label - FIXED WIDTH)
-               Column 3: 1fr (The Description - takes remaining space)
-            */
-            grid-template-columns: 15px 125px 1fr; 
-            align-items: start; /* Aligns text to top if it wraps */
+            display: grid;
+            grid-template-columns: 15px 125px 1fr;
+            align-items: start;
             line-height: 1.4;
             gap: 5px;
         }
@@ -247,13 +243,12 @@
             font-family: monospace;
         }
 
-        /* Ensure labels don't look squashed */
         .card ul li strong {
             color: var(--text-primary);
-            white-space: normal; /* Allow label to wrap if absolutely necessary, but width prevents it usually */
+            white-space: normal;
         }
 
-        /* --- PURCHASE SECTION --- */
+        /* --- PURCHASE SECTION (UPDATED) --- */
         .pricing {
             padding: 100px 5%;
             text-align: center;
@@ -268,13 +263,44 @@
             padding: 50px;
             border-radius: 20px;
             box-shadow: 0 0 50px var(--accent-glow);
+            position: relative;
+        }
+        
+        /* New Sale Styles */
+        .sale-badge {
+            background-color: var(--accent-primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+            box-shadow: 0 0 15px var(--accent-glow);
+            letter-spacing: 1px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 15, 15, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 15, 15, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 15, 15, 0); }
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            text-decoration: line-through;
+            opacity: 0.6;
+            margin-bottom: -10px;
+            display: block;
         }
 
         .price {
             font-size: 4rem;
             font-weight: 900;
             color: var(--text-primary);
-            margin: 20px 0;
+            margin: 10px 0 20px 0;
         }
 
         .price span { font-size: 1.5rem; color: var(--text-secondary); }
@@ -334,16 +360,15 @@
             .hero h1 { font-size: 3rem; }
             .grid { grid-template-columns: 1fr; }
             
-            /* On mobile, stack the columns vertically if screen is too narrow */
             .card ul li {
-                grid-template-columns: 15px 1fr; /* Bullet | Content */
+                grid-template-columns: 15px 1fr;
             }
             .card ul li strong {
-                display: block; /* Label on its own line */
+                display: block;
                 margin-bottom: 2px;
             }
             .card ul li span {
-                grid-column: 2; /* Description aligns under label */
+                grid-column: 2;
             }
         }
     </style>
@@ -439,8 +464,12 @@
 
     <section class="pricing" id="pricing">
         <div class="price-card">
+            <div class="sale-badge">🎄 CHRISTMAS SALE -90%</div>
             <h2>MONTHLY ACCESS</h2>
-            <div class="price">$10<span>.00</span></div>
+            
+            <div class="old-price">$10.00</div>
+            <div class="price">$1<span>.00</span></div>
+            
             <p style="color: var(--text-secondary); margin-bottom: 30px;">Includes all future updates (v26+)</p>
             <a href="#" class="cta-button" style="width: 100%; display: block;">PURCHASE NOW</a>
         </div>
